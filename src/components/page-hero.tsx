@@ -1,0 +1,1 @@
+export function PageHero({eyebrow,title,text}:{eyebrow:string,title:string,text:string}){return <section className="border-b border-olive/10"><div className="shell py-20 md:py-28"><p className="eyebrow">{eyebrow}</p><h1 className="display mt-5 max-w-4xl">{title}</h1><p className="lede mt-7 max-w-2xl">{text}</p></div></section>}
