@@ -1,21 +1,21 @@
 import { ContactCta } from "@/components/contact-cta";
 import { PageHero } from "@/components/page-hero";
 import { pageMetadata } from "@/lib/metadata";
-export const metadata=pageMetadata("A OKA","Conheça a origem, o propósito e a visão da OKA Engenharia, uma empresa familiar em desenvolvimento.","/quem-somos");
+export const metadata=pageMetadata("A OKA","Conheça a origem, o propósito e os princípios da OKA Engenharia, uma marca que conecta engenharia, tecnologia e desenvolvimento.","/quem-somos");
 const principles=[
-  ["Conhecimento","Construir repertório técnico antes de assumir novos compromissos."],
+  ["Conhecimento","Valorizar o conhecimento técnico, a pesquisa e a qualidade das decisões."],
   ["Tecnologia","Usar o BIM e a informação para apoiar decisões, não como um fim em si."],
   ["Planejamento","Entender riscos, viabilidade e recursos desde as primeiras etapas."],
   ["Pessoas","Priorizar relações transparentes, responsabilidade e cuidado com cada decisão."],
 ];
 export default function Page(){return <>
-  <PageHero eyebrow="A OKA" title="Antes de construir, é preciso entender." text="Uma empresa familiar de engenharia e desenvolvimento que começa pela formação técnica, pela prática e pela vontade de fazer bem feito." dark/>
+  <PageHero eyebrow="A OKA" title="Antes de construir, é preciso entender." text="Uma empresa familiar que une engenharia, tecnologia e planejamento com atenção aos detalhes e uma visão de longo prazo." dark/>
   <section className="section-space"><div className="shell grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
     <div><p className="eyebrow text-kicker mb-5">Nossa origem</p><h2 className="section-title">Engenharia e tecnologia, com propósito.</h2></div>
     <div className="body-copy space-y-5 text-[1.1rem]">
-      <p>A OKA nasce da aproximação entre a engenharia civil e a experiência em tecnologia de seu fundador. O projeto reúne também a visão de uma família que acredita no trabalho, na aprendizagem e na construção de algo duradouro.</p>
-      <p>Em 2027, o foco é desenvolver competências em projetos, Revit e BIM, conhecer a realidade de obra e documentar o processo com transparência.</p>
-      <p>Com o tempo, queremos atuar em gestão de obras, construção e desenvolvimento imobiliário, especialmente no interior. Cada nova frente dependerá de capacidade técnica, planejamento e experiência demonstrada.</p>
+      <p>A OKA nasce da aproximação entre a engenharia civil e a experiência em tecnologia de seu fundador. A marca reúne a visão de uma família que acredita no trabalho, na evolução contínua e na construção de algo duradouro.</p>
+      <p>Seu propósito é aproximar conhecimento técnico, tecnologia e planejamento para apoiar decisões mais conscientes, do projeto à obra.</p>
+      <p>Com olhar especial para o interior, a OKA tem como foco projetos, BIM, gestão de obras e desenvolvimento imobiliário. Cada oportunidade é avaliada a partir do contexto, da viabilidade e dos requisitos técnicos.</p>
     </div>
   </div></section>
   <section className="bg-[#e7d6c2] section-space"><div className="shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
@@ -24,7 +24,7 @@ export default function Page(){return <>
   </div></section>
   <section className="section-space"><div className="shell grid gap-7 md:grid-cols-[1fr_.65fr] md:items-end">
     <blockquote className="section-title">Good things <em className="italic text-kicker">take time.</em></blockquote>
-    <p className="body-copy">Nossa prioridade é construir uma trajetória que possa ser acompanhada desde os primeiros estudos, sem atalhos nem promessas que ainda não podemos cumprir.</p>
+    <p className="body-copy">Acreditamos que boas decisões exigem tempo, método e cuidado. Construir com propósito é respeitar cada etapa do processo.</p>
   </div></section>
   <ContactCta/>
 </>;}

@@ -11,9 +11,9 @@ const sans = Inter({ subsets:["latin"], variable:"--font-sans", display:"swap" }
 export const metadata: Metadata = {
   metadataBase:new URL(site.url),
   title:{default:"OKA Engenharia | Projetos, BIM e desenvolvimento",template:"%s | OKA Engenharia"},
-  description:"Conheça a OKA Engenharia, uma empresa familiar em formação, voltada a projetos, BIM, gestão de obra e desenvolvimento imobiliário.",
+  description:"OKA Engenharia: projetos, BIM, gestão de obras e desenvolvimento imobiliário, com uma visão integrada de engenharia e tecnologia.",
   alternates:{canonical:site.url},
-  openGraph:{ title:"OKA Engenharia",description:"Engenharia, BIM e desenvolvimento imobiliário. Conheça nossa trajetória.",type:"website",locale:"pt_BR",url:site.url,siteName:site.name,images:[{url:"/logo-oka-brand.png",width:1916,height:821,alt:site.name}] },
+  openGraph:{ title:"OKA Engenharia",description:"Engenharia, BIM e desenvolvimento imobiliário. Conheça nossas frentes e nossa abordagem.",type:"website",locale:"pt_BR",url:site.url,siteName:site.name,images:[{url:"/logo-oka-brand.png",width:1916,height:821,alt:site.name}] },
   robots:{index:true,follow:true},
   icons:{icon:"/favicon-oka.png",apple:"/favicon-oka.png"},
 };

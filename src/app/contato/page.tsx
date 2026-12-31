@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata=pageMetadata("Contato","Converse com a OKA Engenharia por e-mail ou WhatsApp. São Paulo, Brasil.","/contato");
 export default function Page(){return <>
-  <PageHero eyebrow="Contato" title="Vamos conversar." text="Para acompanhar a trajetória da OKA, trocar ideias ou discutir uma possibilidade de parceria, escreva para nós." dark/>
+  <PageHero eyebrow="Contato" title="Vamos conversar." text="Conte-nos sobre seu projeto, terreno ou necessidade. Vamos conhecer o contexto e avaliar como a OKA pode contribuir." dark/>
   <section className="section-space"><div className="shell grid gap-12 lg:grid-cols-[.7fr_1.3fr] lg:gap-20">
     <div><p className="eyebrow text-kicker mb-4">OKA Engenharia</p><h2 className="subheading">Pontos de contato.</h2><p className="body-copy mt-5">{site.location}</p></div>
     <div className="border-b border-[#d0c9bc]">
