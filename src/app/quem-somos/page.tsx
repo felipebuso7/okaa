@@ -1,40 +1,30 @@
 import { ContactCta } from "@/components/contact-cta";
-
-export const metadata = { title: "A OKA" };
-
-export default function Page() {
-  return <>
-    <section className="bg-ink text-cream">
-      <div className="shell py-24 md:py-32">
-        <p className="eyebrow text-sand">A OKA / Nossa história</p>
-        <h1 className="display mt-6 max-w-5xl">Antes de construir,<br /><span className="text-sand">é preciso entender.</span></h1>
-        <p className="mt-8 max-w-xl text-lg leading-8 text-cream/70">O lugar. As pessoas. Os números. As oportunidades. E os caminhos que queremos aprender a percorrer.</p>
-      </div>
-    </section>
-    <section className="shell grid gap-14 py-24 md:grid-cols-[.7fr_1.3fr]">
-      <div><p className="eyebrow">Quem somos</p><h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-[-.04em]">Uma empresa começando a construir sua própria história.</h2></div>
-      <div className="space-y-7 text-lg leading-8 text-olive/75">
-        <p>A OKA nasce do encontro entre engenharia, tecnologia, criatividade e empreendedorismo. Mais do que mostrar onde queremos chegar, queremos compartilhar o caminho.</p>
-        <p>Estamos investindo em conhecimento técnico, BIM, projetos e processos, com transparência sobre o que já aprendemos e o que ainda precisamos desenvolver.</p>
-        <p>Nosso objetivo é construir uma empresa familiar, responsável e humana, capaz de transformar boas oportunidades em espaços para viver melhor.</p>
-      </div>
-    </section>
-    <section className="bg-sand">
-      <div className="shell py-24">
-        <p className="eyebrow">Em que acreditamos</p>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-olive/15 md:grid-cols-2">
-          <p className="bg-cream p-8 font-display text-2xl font-semibold">Aprendizado antes de promessas.</p>
-          <p className="bg-cream p-8 font-display text-2xl font-semibold">Tecnologia com propósito.</p>
-          <p className="bg-cream p-8 font-display text-2xl font-semibold">Planejamento antes de improviso.</p>
-          <p className="bg-cream p-8 font-display text-2xl font-semibold">Pessoas no centro das decisões.</p>
-        </div>
-      </div>
-    </section>
-    <section className="shell py-24 text-center">
-      <p className="eyebrow">O começo de uma jornada</p>
-      <blockquote className="mx-auto mt-8 max-w-5xl font-display text-4xl font-semibold leading-tight tracking-[-.045em] md:text-6xl">Good things take time.<br /><span className="text-lime">Great things are built.</span></blockquote>
-      <p className="mx-auto mt-8 max-w-2xl leading-7 text-olive/60">Sem um portfólio inventado ou promessas grandiosas. Com trabalho, estudo e projetos que poderão ser acompanhados desde o primeiro passo.</p>
-    </section>
-    <ContactCta />
-  </>;
-}
+import { PageHero } from "@/components/page-hero";
+import { pageMetadata } from "@/lib/metadata";
+export const metadata=pageMetadata("A OKA","Conheça a origem, o propósito e a visão da OKA Engenharia, uma empresa familiar em desenvolvimento.","/quem-somos");
+const principles=[
+  ["Conhecimento","Construir repertório técnico antes de assumir novos compromissos."],
+  ["Tecnologia","Usar o BIM e a informação para apoiar decisões, não como um fim em si."],
+  ["Planejamento","Entender riscos, viabilidade e recursos desde as primeiras etapas."],
+  ["Pessoas","Priorizar relações transparentes, responsabilidade e cuidado com cada decisão."],
+];
+export default function Page(){return <>
+  <PageHero eyebrow="A OKA" title="Antes de construir, é preciso entender." text="Uma empresa familiar de engenharia e desenvolvimento que começa pela formação técnica, pela prática e pela vontade de fazer bem feito." dark/>
+  <section className="section-space"><div className="shell grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+    <div><p className="eyebrow text-kicker mb-5">Nossa origem</p><h2 className="section-title">Engenharia e tecnologia, com propósito.</h2></div>
+    <div className="body-copy space-y-5 text-[1.1rem]">
+      <p>A OKA nasce da aproximação entre a engenharia civil e a experiência em tecnologia da informação de seu fundador. O projeto reúne também a visão de uma família que acredita no trabalho, na aprendizagem e na construção de algo duradouro.</p>
+      <p>Em 2027, o foco é desenvolver competências em projetos, Revit e BIM, conhecer a realidade de obra e documentar o processo com transparência.</p>
+      <p>Com o tempo, queremos atuar em gestão de obras, construção e desenvolvimento imobiliário, especialmente no interior. Cada nova frente dependerá de capacidade técnica, planejamento e experiência demonstrada.</p>
+    </div>
+  </div></section>
+  <section className="bg-[#e7d6c2] section-space"><div className="shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
+    <div><p className="eyebrow text-kicker mb-5">Princípios</p><h2 className="section-title">O que orienta nossas escolhas.</h2></div>
+    <dl className="border-b border-[#bba78f]">{principles.map(([name,desc])=><div key={name} className="grid gap-2 border-t border-[#bba78f] py-6 sm:grid-cols-[.65fr_1.35fr] sm:gap-6"><dt className="text-xl font-semibold">{name}</dt><dd className="body-copy">{desc}</dd></div>)}</dl>
+  </div></section>
+  <section className="section-space"><div className="shell grid gap-7 md:grid-cols-[1fr_.65fr] md:items-end">
+    <blockquote className="section-title">Good things <em className="italic text-kicker">take time.</em></blockquote>
+    <p className="body-copy">Nossa prioridade é construir uma trajetória que possa ser acompanhada desde os primeiros estudos, sem atalhos nem promessas que ainda não podemos cumprir.</p>
+  </div></section>
+  <ContactCta/>
+</>;}

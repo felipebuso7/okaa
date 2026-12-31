@@ -1,50 +1,55 @@
 "use client";
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "./logo";
-
-const fronts = [
-  ["OKA Projetos", "/frentes#projetos"],
-  ["OKA BIM", "/frentes#bim"],
-  ["OKA Gestão", "/frentes#gestao"],
-  ["OKA Engenharia", "/frentes#engenharia"],
-  ["OKA Desenvolvimento", "/frentes#incorporacao"],
-  ["OKA Escola", "/frentes#lab"],
-];
-const links = [["Visão", "/frentes"], ["Método", "/metodo"], ["Escola", "/escola"]];
+import { fronts,links } from "@/data/site";
 
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
-  return (
-    <header className="sticky top-0 z-50 border-b border-olive/10 bg-cream/95 backdrop-blur-xl">
-      <div className="shell flex h-[68px] items-center justify-between md:h-24">
-        <Logo />
-        <nav className="hidden items-center gap-7 lg:flex">
-          <Link href="/quem-somos" className="navlink">A OKA</Link>
-          <div className="group relative py-9">
-            <Link href="/frentes" className="navlink flex items-center gap-1">Nossa visão <ChevronDown size={13} /></Link>
-            <div className="invisible absolute left-1/2 top-[82px] w-64 -translate-x-1/2 translate-y-2 rounded-xl border border-olive/10 bg-cream p-2 opacity-0 shadow-2xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-              {fronts.map(([name, href]) => <Link key={href} href={href} className="block rounded-lg px-4 py-3 text-sm hover:bg-sand/20">{name}</Link>)}
-            </div>
-          </div>
-          {links.slice(1).map(([name, href]) => <Link key={href} href={href} className="navlink">{name}</Link>)}
-          <Link href="/contato" className="button button-dark">Vamos conversar</Link>
-        </nav>
-        <button className="rounded-lg border border-olive/15 p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+  const path=usePathname();
+  const [open,setOpen]=useState(false);
+  const [frontsOpen,setFrontsOpen]=useState(false);
+  const menuButton=useRef<HTMLButtonElement>(null);
+  const frontsButton=useRef<HTMLButtonElement>(null);
+  const frontsBox=useRef<HTMLDivElement>(null);
+  const close=()=>{setOpen(false);setFrontsOpen(false);};
+  useEffect(()=>{close();},[path]);
+  useEffect(()=>{
+    const handleKey=(e:KeyboardEvent)=>{
+      if(e.key==="Escape") {
+        if(frontsOpen){setFrontsOpen(false);frontsButton.current?.focus();}
+        if(open){setOpen(false);menuButton.current?.focus();}
+      }
+    };
+    const handlePointer=(e:PointerEvent)=>{if(frontsBox.current&&!frontsBox.current.contains(e.target as Node))setFrontsOpen(false);};
+    document.addEventListener("keydown",handleKey);
+    document.addEventListener("pointerdown",handlePointer);
+    return()=>{document.removeEventListener("keydown",handleKey);document.removeEventListener("pointerdown",handlePointer);};
+  },[open,frontsOpen]);
+  return <header className="header">
+    <div className="shell header-row">
+      <Logo/>
+      <nav aria-label="Navegação principal" className="hidden items-center gap-8 lg:flex">
+        <Link className="navlink" href="/quem-somos" aria-current={path==="/quem-somos"?"page":undefined}>A OKA</Link>
+        <div ref={frontsBox} className="relative flex items-center">
+          <Link className="navlink" href="/frentes" aria-current={path==="/frentes"?"page":undefined} onClick={close}>Frentes de atuação</Link>
+          <button ref={frontsButton} type="button" className="flex h-11 w-9 items-center justify-center" aria-label="Ver todas as frentes" aria-expanded={frontsOpen} aria-controls="nav-frentes" onClick={()=>setFrontsOpen(v=>!v)}><ChevronDown size={15} aria-hidden="true"/></button>
+          {frontsOpen&&<div id="nav-frentes" className="header-menu absolute left-0 top-full min-w-64 p-2">
+            {fronts.map(f=><Link key={f.id} href={`/frentes#${f.id}`} onClick={close} className="block px-4 py-3 text-sm hover:underline">{f.name}</Link>)}
+            <Link className="block border-t border-[#d0c9bc] px-4 py-3 text-sm font-semibold hover:underline" href="/servicos" onClick={close}>Áreas de interesse</Link>
+          </div>}
+        </div>
+        {links.slice(2,4).map(l=><Link key={l.href} href={l.href} aria-current={path===l.href?"page":undefined} className="navlink">{l.label}</Link>)}
+        <Link className="button button-dark" href="/contato" aria-current={path==="/contato"?"page":undefined}>Contato <ArrowUpRight size={16} aria-hidden="true"/></Link>
+      </nav>
+      <button ref={menuButton} type="button" className="flex min-h-11 items-center gap-3 px-2 text-sm font-semibold lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open?"Fechar menu":"Abrir menu"} onClick={()=>setOpen(v=>!v)}>{open?"Fechar":"Menu"} {open?<X size={22} aria-hidden="true"/>:<Menu size={22} aria-hidden="true"/>}</button>
+    </div>
+    {open&&<nav id="mobile-menu" aria-label="Navegação móvel" className="header-menu max-h-[calc(100dvh-68px)] overflow-y-auto lg:hidden">
+      <div className="shell py-4">
+        {links.map(l=><Link key={l.href} href={l.href} onClick={close} aria-current={path===l.href?"page":undefined} className="flex min-h-12 items-center justify-between border-b border-[#d0c9bc] py-3 text-base">{l.label}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+        <Link href="/servicos" onClick={close} className="flex min-h-12 items-center justify-between py-3 text-base">Áreas de interesse<ArrowUpRight size={16} aria-hidden="true"/></Link>
       </div>
-      {open && (
-        <nav className="max-h-[calc(100vh-68px)] overflow-y-auto border-t border-olive/10 bg-cream px-4 py-4 lg:hidden">
-          <Link onClick={close} href="/quem-somos" className="block border-b border-olive/10 py-3 text-base">A OKA</Link>
-          <p className="eyebrow mt-4 text-olive/50">Nossa visão</p>
-          {fronts.map(([name, href]) => <Link onClick={close} key={href} href={href} className="block py-1.5 pl-3 text-sm">{name}</Link>)}
-          {links.slice(1).map(([name, href]) => <Link onClick={close} key={href} href={href} className="block border-b border-olive/10 py-3 text-base">{name}</Link>)}
-          <Link onClick={close} href="/contato" className="button button-dark mt-4 w-full">Vamos conversar</Link>
-        </nav>
-      )}
-    </header>
-  );
+    </nav>}
+  </header>;
 }

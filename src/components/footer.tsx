@@ -1,57 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-
-const links = [
-  ["A OKA", "/quem-somos"],
-  ["Nossa visão", "/frentes"],
-  ["O que estamos aprendendo", "/servicos"],
-  ["Método", "/metodo"],
-  ["Escola", "/escola"],
-];
-
+import { ArrowUpRight } from "lucide-react";
+import { site,links } from "@/data/site";
 export function Footer() {
-  return (
-    <footer className="bg-olive text-cream">
-      <div className="shell grid gap-12 py-16 md:grid-cols-[1.2fr_.65fr_1fr]">
-        <div>
-          <Image
-            src="/oka-footer-seal.webp"
-            alt="Selo OKA Engenharia — Projetos, Design, BIM e Obra"
-            width={1536}
-            height={1024}
-            sizes="288px"
-            className="h-auto w-72 max-w-full object-contain"
-          />
-          <p className="mt-6 max-w-sm text-sm leading-6 text-cream/60">
-            Uma jornada que une engenharia, tecnologia, criatividade e vontade de construir algo com significado.
-          </p>
-        </div>
-        <div>
-          <p className="eyebrow text-sand">Explore</p>
-          <nav className="mt-5 flex flex-col items-start gap-3 text-sm text-cream/75">
-            {links.map(([name, href]) => (
-              <Link key={href} href={href} className="transition hover:text-sand">{name}</Link>
-            ))}
-          </nav>
-        </div>
-        <div>
-          <p className="eyebrow text-sand">Vamos conversar?</p>
-          <div className="mt-5 flex flex-col gap-3 text-sm text-cream/75">
-            <a href="https://wa.me/5511982559062" target="_blank" rel="noreferrer" className="hover:text-sand">
-              WhatsApp: (11) 98255-9062
-            </a>
-            <a href="mailto:contato@oka.eng.br" className="hover:text-sand">contato@oka.eng.br</a>
-            <span className="mt-1 border-t border-cream/10 pt-4 text-cream/55">São Paulo / SP</span>
-          </div>
-          <Link href="/contato" className="button mt-7 bg-sand text-ink">Entrar em contato</Link>
-        </div>
+  return <footer className="footer">
+    <div className="shell grid gap-10 py-14 md:grid-cols-[1.05fr_.9fr_1fr] md:gap-12 md:py-16">
+      <div>
+        <Link href="/" aria-label="OKA Engenharia — início"><Image src="/oka-footer-seal.webp" alt="Selo OKA Engenharia — Projetos, Design, BIM e Obra" width={1536} height={1024} sizes="265px" className="h-auto w-[265px] max-w-full"/></Link>
+        <p className="footer-info mt-3 max-w-xs text-sm leading-6">Engenharia, tecnologia e desenvolvimento. Uma empresa familiar em formação.</p>
       </div>
-      <div className="border-t border-cream/10">
-        <div className="shell flex flex-col gap-2 py-5 text-xs text-cream/40 sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} OKA Engenharia.</span>
-          <span>Good things take time. Da oportunidade à entrega.</span>
-        </div>
+      <div>
+        <p className="eyebrow dark-kicker">Explore</p>
+        <nav aria-label="Navegação do rodapé" className="footer-info mt-4 grid gap-1 text-sm">
+          {links.filter(l=>l.href!=="/contato").map(l=><Link className="block min-h-9 py-2" key={l.href} href={l.href}>{l.label}</Link>)}
+          <Link className="block min-h-9 py-2" href="/servicos">Áreas de interesse</Link>
+        </nav>
       </div>
-    </footer>
-  );
+      <div>
+        <p className="eyebrow dark-kicker">Contato</p>
+        <div className="footer-info mt-4 grid gap-2 text-sm">
+          <a className="min-h-9 break-words py-2" href={`mailto:${site.email}`}>{site.email}</a>
+          <a className="min-h-9 py-2" href={site.whatsapp} target="_blank" rel="noreferrer">WhatsApp: {site.phone}</a>
+          <p className="mt-2 border-t border-[#72766a] pt-4">{site.location}</p>
+        </div>
+        <Link className="button button-sand mt-6" href="/contato">Entrar em contato <ArrowUpRight size={15} aria-hidden="true"/></Link>
+      </div>
+    </div>
+    <div className="border-t border-[#72766a]"><div className="shell footer-info flex flex-col gap-3 py-6 text-xs sm:flex-row sm:justify-between"><span>© {new Date().getFullYear()} OKA Engenharia.</span><span>Good things take time.</span></div></div>
+  </footer>;
 }

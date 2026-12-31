@@ -1,23 +1,19 @@
 import { PageHero } from "@/components/page-hero";
+import { studyStages } from "@/data/site";
 import { ContactCta } from "@/components/contact-cta";
-
-export const metadata = { title: "OKA Escola | Projeto #001" };
-
-export default function Page() {
-  return <>
-    <PageHero eyebrow="OKA Escola / Projeto #001" title="Aprender fazendo. Evoluir compartilhando." text="Nosso laboratório de aprendizado: do primeiro exercício no Revit à construção de um projeto de estudo, com erros, revisões e descobertas pelo caminho." />
-    <section className="shell grid gap-6 py-20 md:grid-cols-2">
-      <article className="card">
-        <p className="eyebrow text-sand">Projeto Escola #001</p>
-        <h2 className="mt-5 font-display text-4xl font-semibold">Do terreno ao projeto.</h2>
-        <p className="lede mt-5 text-base">Um estudo residencial autoral para exercitar viabilidade, projeto, BIM, quantitativos e planejamento. É um projeto de aprendizagem, não uma obra executada.</p>
-      </article>
-      <article className="card">
-        <p className="eyebrow text-sand">OKA Escola</p>
-        <h2 className="mt-5 font-display text-4xl font-semibold">Os bastidores também fazem parte.</h2>
-        <p className="lede mt-5 text-base">Vamos registrar o processo de aprendizado e compartilhar o que realmente produzirmos, sem apresentar exercícios como experiência profissional consolidada.</p>
-      </article>
-    </section>
-    <ContactCta />
-  </>;
-}
+import { pageMetadata } from "@/lib/metadata";
+export const metadata=pageMetadata("OKA Escola — Projeto #001","Acompanhe o planejamento do primeiro projeto de estudo da OKA: terreno, conceito, Revit, BIM e documentação.","/escola");
+export default function Page(){return <>
+  <PageHero eyebrow="OKA Escola" title="Aprender fazendo. Compartilhar o processo." text="A OKA Escola é um espaço para registrar estudos, exercícios e descobertas reais, desde os primeiros passos no Revit até a documentação de projeto."/>
+  <section className="section-space"><div className="shell">
+    <div className="project-sheet">
+      <div className="flex flex-col justify-between gap-6"><p className="eyebrow text-kicker">Projeto Escola</p><p className="project-number">#001</p><div><p className="font-semibold">Em preparação</p><p className="body-copy mt-2">Estudo residencial · 2027</p></div></div>
+      <div><h2 className="section-title">Do terreno ao primeiro modelo.</h2><p className="body-copy mt-5 max-w-xl">Nosso primeiro projeto de aprendizagem pretende percorrer as etapas de viabilidade, concepção, BIM, quantitativos e planejamento. Não é uma obra executada nem uma experiência profissional apresentada como portfólio.</p><p className="body-copy mt-5 max-w-xl">O roteiro é público desde o início. As entregas serão divulgadas conforme forem produzidas e revisadas.</p></div>
+    </div>
+    <div className="mt-16 grid gap-8 lg:grid-cols-[.65fr_1.35fr] lg:gap-20">
+      <div><p className="eyebrow text-kicker mb-4">Roteiro de estudo</p><h2 className="subheading">O caminho a percorrer.</h2></div>
+      <ol className="border-b border-[#d0c9bc]">{studyStages.map((s,i)=><li className="grid grid-cols-[40px_1fr] gap-4 border-t border-[#d0c9bc] py-6" key={s.title}><span className="eyebrow text-kicker pt-1">{String(i+1).padStart(2,"0")}</span><div><h3 className="text-lg font-semibold">{s.title}</h3><p className="body-copy mt-2">{s.description}</p></div></li>)}</ol>
+    </div>
+  </div></section>
+  <ContactCta/>
+</>;}
