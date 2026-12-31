@@ -37,7 +37,7 @@ export function Header() {
           <button ref={frontsButton} type="button" className="flex h-11 w-9 items-center justify-center" aria-label="Ver todas as frentes" aria-expanded={frontsOpen} aria-controls="nav-frentes" onClick={()=>setFrontsOpen(v=>!v)}><ChevronDown size={15} aria-hidden="true"/></button>
           {frontsOpen&&<div id="nav-frentes" className="header-menu absolute left-0 top-full min-w-64 p-2">
             {fronts.map(f=><Link key={f.id} href={`/frentes#${f.id}`} onClick={close} className="block px-4 py-3 text-sm hover:underline">{f.name}</Link>)}
-            <Link className="block border-t border-[#d0c9bc] px-4 py-3 text-sm font-semibold hover:underline" href="/servicos" onClick={close}>Áreas de interesse</Link>
+            <Link className="block border-t border-[#d0c9bc] px-4 py-3 text-sm font-semibold hover:underline" href="/servicos" onClick={close}>Soluções e escopos</Link>
           </div>}
         </div>
         {links.slice(2,4).map(l=><Link key={l.href} href={l.href} aria-current={path===l.href?"page":undefined} className="navlink">{l.label}</Link>)}
@@ -48,7 +48,7 @@ export function Header() {
     {open&&<nav id="mobile-menu" aria-label="Navegação móvel" className="header-menu max-h-[calc(100dvh-68px)] overflow-y-auto lg:hidden">
       <div className="shell py-4">
         {links.map(l=><Link key={l.href} href={l.href} onClick={close} aria-current={path===l.href?"page":undefined} className="flex min-h-12 items-center justify-between border-b border-[#d0c9bc] py-3 text-base">{l.label}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
-        <Link href="/servicos" onClick={close} className="flex min-h-12 items-center justify-between py-3 text-base">Áreas de interesse<ArrowUpRight size={16} aria-hidden="true"/></Link>
+        <Link href="/servicos" onClick={close} className="flex min-h-12 items-center justify-between py-3 text-base">Soluções e escopos<ArrowUpRight size={16} aria-hidden="true"/></Link>
       </div>
     </nav>}
   </header>;

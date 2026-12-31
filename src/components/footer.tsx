@@ -7,13 +7,13 @@ export function Footer() {
     <div className="shell grid gap-10 py-14 md:grid-cols-[1.05fr_.9fr_1fr] md:gap-12 md:py-16">
       <div>
         <Link href="/" aria-label="OKA Engenharia — início"><Image src="/oka-footer-seal.webp" alt="Selo OKA Engenharia — Projetos, Design, BIM e Obra" width={1536} height={1024} sizes="265px" className="h-auto w-[265px] max-w-full"/></Link>
-        <p className="footer-info mt-3 max-w-xs text-sm leading-6">Engenharia, tecnologia e desenvolvimento. Uma empresa familiar em formação.</p>
+        <p className="footer-info mt-3 max-w-xs text-sm leading-6">Engenharia, tecnologia e desenvolvimento. Uma visão integrada do projeto à construção.</p>
       </div>
       <div>
         <p className="eyebrow dark-kicker">Explore</p>
         <nav aria-label="Navegação do rodapé" className="footer-info mt-4 grid gap-1 text-sm">
           {links.filter(l=>l.href!=="/contato").map(l=><Link className="block min-h-9 py-2" key={l.href} href={l.href}>{l.label}</Link>)}
-          <Link className="block min-h-9 py-2" href="/servicos">Áreas de interesse</Link>
+          <Link className="block min-h-9 py-2" href="/servicos">Soluções e escopos</Link>
         </nav>
       </div>
       <div>
