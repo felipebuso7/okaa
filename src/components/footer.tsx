@@ -15,11 +15,12 @@ export function Footer() {
       <div className="shell grid gap-12 py-16 md:grid-cols-[1.2fr_.65fr_1fr]">
         <div>
           <Image
-            src="/logo-oka-inverse.png"
-            alt="OKA Engenharia"
-            width={1884}
-            height={835}
-            className="h-auto w-56 object-contain"
+            src="/oka-footer-seal.webp"
+            alt="Selo OKA Engenharia — Projetos, Design, BIM e Obra"
+            width={1536}
+            height={1024}
+            sizes="288px"
+            className="h-auto w-72 max-w-full object-contain"
           />
           <p className="mt-6 max-w-sm text-sm leading-6 text-cream/60">
             Uma jornada que une engenharia, tecnologia, criatividade e vontade de construir algo com significado.
