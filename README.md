@@ -1,6 +1,6 @@
-# Site OKAA
+# Site OKA Engenharia
 
-Site institucional em Next.js, TypeScript e Tailwind CSS, preparado para Vercel e futura integração com Supabase.
+Site institucional em Next.js, TypeScript e Tailwind CSS, preparado para deploy na Vercel.
 
 ## Rodar localmente
 
@@ -12,28 +12,23 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Acesse `http://localhost:3000`. Para validar a versão de produção: `npm run build`.
+Acesse `http://localhost:3000`. Para validar a produção, execute `npm run build`.
 
-## Logo
+## Identidade
 
-Copie o logo original para `public/logo-okaa.png`. O componente usa largura automática e `object-contain`, preservando a proporção. Enquanto o arquivo não existir, uma marca tipográfica de apoio é exibida.
+- Logotipo principal: `public/logo-oka-brand.png`
+- Logotipo para fundo escuro: `public/logo-oka-inverse.png`
+- Favicon: `public/favicon-oka.png`
 
 ## Variáveis de ambiente
 
-- `NEXT_PUBLIC_SITE_URL`: endereço público do site.
-- `NEXT_PUBLIC_WHATSAPP_URL`: link completo `https://wa.me/...`; sem valor, o botão não aparece.
-- `NEXT_PUBLIC_SUPABASE_URL`: URL do projeto Supabase.
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: chave pública/anon do Supabase.
+- `NEXT_PUBLIC_SITE_URL`: use `https://oka.eng.br` em produção.
+- `NEXT_PUBLIC_WHATSAPP_URL`: reservado para futura parametrização de contato.
+- `NEXT_PUBLIC_SUPABASE_URL`: URL pública do Supabase, caso necessário.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: chave pública do Supabase, caso necessário.
 
-Nunca exponha a `service_role` no navegador. A base do cliente está em `src/lib/supabase.ts`.
+Nunca exponha chave `service_role` no cliente.
 
-## Publicar na Vercel
+## Publicação
 
-1. Envie esta pasta para um repositório Git.
-2. Importe o repositório na Vercel.
-3. Cadastre as mesmas variáveis em Project Settings → Environment Variables.
-4. Faça o deploy; a Vercel detectará Next.js automaticamente.
-
-## Conteúdo
-
-As frentes e serviços ficam centralizados em `src/data/site.ts`. Páginas, componentes e estilos estão em `src/app` e `src/components`.
+Veja `README-OKA-MIGRACAO.md` para instruções de migração e configuração de domínio.
