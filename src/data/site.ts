@@ -1,12 +1,13 @@
 import { Blocks, Building2, ChartNoAxesCombined, GraduationCap, HardHat, PenTool } from "lucide-react";
 
+// As frentes abaixo representam a visão de longo prazo da OKA, não um catálogo de serviços já executados.
 export const fronts = [
-  {name:"OKAA Projetos",description:"Arquitetura e engenharia coordenadas desde a origem.",icon:PenTool,services:["Arquitetura","Complementares","Compatibilização"]},
-  {name:"OKAA BIM",description:"Informação integrada para decidir antes de construir.",icon:Blocks,services:["Modelagem","Coordenação","Clash detection"]},
-  {name:"OKAA Gestão de Obra",description:"Prazo, custo e qualidade sob uma visão única.",icon:ChartNoAxesCombined,services:["Planejamento","Orçamento","Controle"]},
-  {name:"OKAA Engenharia",description:"Execução precisa, transparente e bem documentada.",icon:HardHat,services:["Gerenciamento","Execução","Fiscalização"]},
-  {name:"OKAA Incorporação",description:"Da oportunidade à viabilidade do empreendimento.",icon:Building2,services:["Estudos","Viabilidade","Produto imobiliário"]},
-  {name:"OKAA Lab",description:"Projetos reais transformados em método e conhecimento.",icon:GraduationCap,services:["OKAA Lab","Conteúdo","Formação"]},
+  { name: "OKA Projetos", description: "Da ideia aos desenhos e às decisões que fazem um projeto ganhar forma.", icon: PenTool, services: ["Estudos preliminares", "Projetos", "Compatibilização"] },
+  { name: "OKA BIM", description: "Aprender, modelar e aplicar tecnologia para enxergar antes de construir.", icon: Blocks, services: ["Revit", "Modelagem BIM", "Coordenação"] },
+  { name: "OKA Gestão", description: "Planejamento, orçamento e acompanhamento para reduzir improvisos.", icon: ChartNoAxesCombined, services: ["Planejamento", "Orçamento", "Controle"] },
+  { name: "OKA Engenharia", description: "A construção responsável como uma etapa futura da nossa trajetória.", icon: HardHat, services: ["Gerenciamento", "Qualidade", "Execução"] },
+  { name: "OKA Desenvolvimento", description: "A visão de transformar terrenos e oportunidades em empreendimentos viáveis.", icon: Building2, services: ["Estudos", "Viabilidade", "Desenvolvimento imobiliário"] },
+  { name: "OKA Escola", description: "Um espaço para registrar estudos, experimentos e aprendizados reais.", icon: GraduationCap, services: ["Projeto Escola #001", "Bastidores", "Conhecimento"] },
 ];
 
-export const method = ["Entender","Estruturar","Integrar","Executar","Evoluir"];
+export const method = ["Entender", "Aprender", "Fazer", "Documentar", "Evoluir"];
