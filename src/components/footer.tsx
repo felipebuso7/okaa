@@ -26,6 +26,6 @@ export function Footer() {
         <Link className="button button-sand mt-6" href="/contato">Entrar em contato <ArrowUpRight size={15} aria-hidden="true"/></Link>
       </div>
     </div>
-    <div className="border-t border-[#72766a]"><div className="shell footer-info flex flex-col gap-3 py-6 text-xs sm:flex-row sm:justify-between"><span>© {new Date().getFullYear()} OKA Engenharia.</span><span>Good things take time.</span></div></div>
+    <div className="border-t border-[#72766a]"><div className="shell footer-info flex flex-col gap-3 py-6 text-xs sm:flex-row sm:justify-between"><span>© {Math.max(2027,new Date().getFullYear())} OKA Engenharia.</span><span>Good things take time.</span></div></div>
   </footer>;
 }
