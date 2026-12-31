@@ -13,7 +13,7 @@ export default function Page(){return <>
   <section className="section-space"><div className="shell grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
     <div><p className="eyebrow text-kicker mb-5">Nossa origem</p><h2 className="section-title">Engenharia e tecnologia, com propósito.</h2></div>
     <div className="body-copy space-y-5 text-[1.1rem]">
-      <p>A OKA nasce da aproximação entre a engenharia civil e a experiência em tecnologia da informação de seu fundador. O projeto reúne também a visão de uma família que acredita no trabalho, na aprendizagem e na construção de algo duradouro.</p>
+      <p>A OKA nasce da aproximação entre a engenharia civil e a experiência em tecnologia de seu fundador. O projeto reúne também a visão de uma família que acredita no trabalho, na aprendizagem e na construção de algo duradouro.</p>
       <p>Em 2027, o foco é desenvolver competências em projetos, Revit e BIM, conhecer a realidade de obra e documentar o processo com transparência.</p>
       <p>Com o tempo, queremos atuar em gestão de obras, construção e desenvolvimento imobiliário, especialmente no interior. Cada nova frente dependerá de capacidade técnica, planejamento e experiência demonstrada.</p>
     </div>
