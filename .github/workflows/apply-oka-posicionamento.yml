@@ -1,0 +1,22 @@
+name: Apply OKA positioning update
+on:
+  push:
+    branches: [oka-posicionamento-2027]
+    paths: ['.github/workflows/apply-oka-posicionamento.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply reviewed copy
+        run: |
+          set -eu
+          unzip -o oka-posicionamento-update.zip
+          git rm oka-posicionamento-update.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/app src/components src/data/site.ts
+          git commit -m 'copy: atualizar posicionamento institucional da OKA'
+          git push origin HEAD:oka-posicionamento-2027
