@@ -1,38 +1,27 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { site } from "@/data/site";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://oka.eng.br";
+const editorial = Newsreader({ subsets:["latin"], variable:"--font-editorial", weight:"400", style:["normal","italic"], display:"swap" });
+const sans = Inter({ subsets:["latin"], variable:"--font-sans", display:"swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: { default: "OKA | Engenharia & Desenvolvimento", template: "%s | OKA" },
-  description: "A OKA está nascendo. Acompanhe nossa jornada de aprendizado, engenharia, BIM, tecnologia e desenvolvimento — da ideia à prática.",
-  openGraph: {
-    title: "OKA Engenharia & Desenvolvimento",
-    description: "Engenharia, tecnologia e criatividade. Uma empresa em construção, projeto por projeto.",
-    type: "website",
-    locale: "pt_BR",
-    url: siteUrl,
-    siteName: "OKA Engenharia & Desenvolvimento",
-    images: [{ url: "/logo-oka-brand.png", width: 1916, height: 821, alt: "OKA Engenharia" }],
-  },
-  robots: { index: true, follow: true },
-  icons: { icon: "/favicon-oka.png", apple: "/favicon-oka.png" },
+  metadataBase:new URL(site.url),
+  title:{default:"OKA Engenharia | Projetos, BIM e desenvolvimento",template:"%s | OKA Engenharia"},
+  description:"Conheça a OKA Engenharia, uma empresa familiar em formação, voltada a projetos, BIM, gestão de obra e desenvolvimento imobiliário.",
+  alternates:{canonical:site.url},
+  openGraph:{ title:"OKA Engenharia",description:"Engenharia, BIM e desenvolvimento imobiliário. Conheça nossa trajetória.",type:"website",locale:"pt_BR",url:site.url,siteName:site.name,images:[{url:"/logo-oka-brand.png",width:1916,height:821,alt:site.name}] },
+  robots:{index:true,follow:true},
+  icons:{icon:"/favicon-oka.png",apple:"/favicon-oka.png"},
 };
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="pt-BR">
-      <body className={`${display.variable} ${sans.variable} font-sans`}>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-      </body>
-    </html>
-  );
+export default function RootLayout({children}:{children:React.ReactNode}) {
+  const organization = { "@context":"https://schema.org","@type":"Organization",name:site.name,url:site.url,logo:`${site.url}/logo-oka-brand.png`,email:site.email,telephone:"+5511982559062" };
+  return <html lang="pt-BR"><body className={`${editorial.variable} ${sans.variable}`}>
+    <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <Header/><main id="conteudo" tabIndex={-1}>{children}</main><Footer/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organization).replace(/</g,"\\u003c")}}/>
+  </body></html>;
 }

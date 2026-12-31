@@ -1,22 +1,18 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { fronts } from "@/data/site";
 import { ContactCta } from "@/components/contact-cta";
-
-export const metadata = { title: "Áreas de interesse" };
-
-export default function Page() {
-  return <>
-    <PageHero eyebrow="Nossa trajetória" title="O que estamos estudando e planejando desenvolver." text="A OKA está no começo. Aqui mostramos áreas de interesse e uma visão de futuro, não um portfólio de serviços comprovados." />
-    <section className="shell py-20">
-      {fronts.map((f, i) => (
-        <div key={f.name} className="grid gap-6 border-t border-olive/15 py-10 md:grid-cols-[.7fr_1.3fr]">
-          <h2 className="font-display text-4xl font-semibold"><span className="mr-4 text-sm text-sand">0{i + 1}</span>{f.name}</h2>
-          <div><p className="mb-5 text-olive/70">{f.description}</p><div className="grid gap-3 sm:grid-cols-3">{f.services.map(s => <div className="card !p-5" key={s}><p className="font-medium">{s}</p></div>)}</div></div>
-        </div>
-      ))}
-      <p className="mt-8 text-sm text-olive/65">Para conversar sobre possibilidades de colaboração, <Link href="/contato" className="underline underline-offset-4">entre em contato</Link>. A disponibilidade técnica será avaliada caso a caso.</p>
-    </section>
-    <ContactCta />
-  </>;
-}
+import { pageMetadata } from "@/lib/metadata";
+export const metadata=pageMetadata("Áreas de interesse","Escopos em estudo na trajetória da OKA Engenharia, organizados por frente de atuação.","/servicos");
+export default function Page(){return <>
+  <PageHero eyebrow="Áreas de interesse" title="O campo de trabalho que queremos desenvolver." text="Os escopos a seguir fazem parte do planejamento da OKA. A disponibilidade de cada serviço será avaliada conforme a experiência, a habilitação e a responsabilidade técnica necessárias."/>
+  <section className="section-space"><div className="shell">
+    {fronts.map(f=><article key={f.id} className="grid gap-6 border-t border-[#d0c9bc] py-8 md:grid-cols-[.8fr_1.2fr] md:gap-12">
+      <div><h2 className="subheading">{f.name}</h2><Link href={`/frentes#${f.id}`} className="text-link mt-3">Ver frente <ArrowUpRight size={14} aria-hidden="true"/></Link></div>
+      <ul className="grid gap-0 sm:grid-cols-2">{f.services.map(s=><li key={s} className="border-b border-[#d0c9bc] py-4 text-base">{s}</li>)}</ul>
+    </article>)}
+    <p className="body-copy mt-9 max-w-2xl">Para conversar sobre uma possibilidade de colaboração, entre em contato. Avaliaremos o contexto e os requisitos do trabalho antes de assumir compromissos.</p>
+  </div></section>
+  <ContactCta/>
+</>;}

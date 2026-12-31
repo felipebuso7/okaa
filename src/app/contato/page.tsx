@@ -1,27 +1,15 @@
-import { Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
-
-export const metadata = { title: "Contato" };
-const whatsappUrl = "https://wa.me/5511982559062";
-
-export default function Page() {
-  return <>
-    <PageHero eyebrow="Contato" title="Boas ideias começam com boas conversas." text="Quer acompanhar essa jornada, trocar ideias ou conversar sobre uma possibilidade de parceria? Entre em contato." />
-    <section className="shell py-16 md:py-24">
-      <div className="grid gap-4 md:grid-cols-2">
-        <a href={whatsappUrl} target="_blank" rel="noreferrer" className="group flex min-h-52 flex-col justify-between rounded-2xl bg-olive p-7 text-cream transition hover:-translate-y-1 md:p-9">
-          <MessageCircle className="text-sand" size={30} />
-          <div><p className="eyebrow text-sand">WhatsApp</p><h2 className="mt-3 font-display text-3xl font-semibold tracking-[-.04em]">(11) 98255-9062</h2><p className="mt-3 text-sm text-cream/55">Iniciar uma conversa</p></div>
-        </a>
-        <a href="mailto:contato@oka.eng.br" className="group flex min-h-52 flex-col justify-between rounded-2xl border border-olive/10 bg-white/40 p-7 transition hover:-translate-y-1 md:p-9">
-          <Mail className="text-sand" size={30} />
-          <div><p className="eyebrow text-sand">E-mail</p><h2 className="mt-3 font-display text-2xl font-semibold tracking-[-.04em] break-all md:text-3xl">contato@oka.eng.br</h2><p className="mt-3 text-sm text-olive/55">Enviar uma mensagem</p></div>
-        </a>
-      </div>
-      <div className="mt-12 border-t border-olive/10 pt-8">
-        <p className="eyebrow text-sand">Acompanhe a OKA</p>
-        <p className="mt-2 text-sm text-olive/55">Novos perfis oficiais serão divulgados quando estiverem disponíveis.</p>
-      </div>
-    </section>
-  </>;
-}
+import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
+export const metadata=pageMetadata("Contato","Converse com a OKA Engenharia por e-mail ou WhatsApp. São Paulo, Brasil.","/contato");
+export default function Page(){return <>
+  <PageHero eyebrow="Contato" title="Vamos conversar." text="Para acompanhar a trajetória da OKA, trocar ideias ou discutir uma possibilidade de parceria, escreva para nós." dark/>
+  <section className="section-space"><div className="shell grid gap-12 lg:grid-cols-[.7fr_1.3fr] lg:gap-20">
+    <div><p className="eyebrow text-kicker mb-4">OKA Engenharia</p><h2 className="subheading">Pontos de contato.</h2><p className="body-copy mt-5">{site.location}</p></div>
+    <div className="border-b border-[#d0c9bc]">
+      <a href={`mailto:${site.email}`} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-t border-[#d0c9bc] py-7"><div className="min-w-0"><p className="eyebrow text-kicker mb-3">E-mail</p><p className="break-words text-[clamp(1.15rem,3vw,2rem)] font-medium group-hover:underline">{site.email}</p><p className="body-copy mt-2">Enviar uma mensagem</p></div><ArrowUpRight size={25} aria-hidden="true"/></a>
+      <a href={site.whatsapp} target="_blank" rel="noreferrer" className="group grid grid-cols-[1fr_auto] items-center gap-4 border-t border-[#d0c9bc] py-7"><div><p className="eyebrow text-kicker mb-3">WhatsApp</p><p className="text-[clamp(1.15rem,3vw,2rem)] font-medium group-hover:underline">{site.phone}</p><p className="body-copy mt-2">Iniciar uma conversa</p></div><ArrowUpRight size={25} aria-hidden="true"/></a>
+    </div>
+  </div></section>
+</>;}

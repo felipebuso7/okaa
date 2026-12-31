@@ -1,12 +1,11 @@
-export function PageHero({eyebrow,title,text}:{eyebrow:string,title:string,text:string}){
-  return <section className="relative overflow-hidden border-b border-cream/10 bg-olive text-cream">
-    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(244,243,237,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(244,243,237,.045)_1px,transparent_1px)] bg-[size:60px_60px]"/>
-    <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-sand/15 blur-3xl"/>
-    <div className="shell relative py-20 md:py-28">
-      <p className="eyebrow text-sand">{eyebrow}</p>
-      <h1 className="display mt-5 max-w-4xl">{title}</h1>
-      <p className="lede mt-7 max-w-2xl !text-cream/65">{text}</p>
+export function PageHero({eyebrow,title,text,dark=false}:{eyebrow:string;title:string;text:string;dark?:boolean}) {
+  return <section className={`page-intro ${dark?"page-intro-dark":""}`}>
+    <div className="shell">
+      <p className={`eyebrow ${dark?"dark-kicker":"text-kicker"} mb-7`}>{eyebrow}</p>
+      <div className="page-intro-grid">
+        <h1 className="display">{title}</h1>
+        <p className={`lede ${dark?"":"body-copy"}`}>{text}</p>
+      </div>
     </div>
-  </section>
+  </section>;
 }
-
