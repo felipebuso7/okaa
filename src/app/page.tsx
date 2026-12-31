@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { fronts,method } from "@/data/site";
@@ -6,23 +5,29 @@ import { ContactCta } from "@/components/contact-cta";
 
 export default function Home(){
   return <>
-    <section className="editorial-hero">
+    <section className="oka-hero" aria-labelledby="home-title">
       <div className="shell hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow dark-kicker mb-7">Engenharia · BIM · Desenvolvimento</p>
-          <h1 className="display">Toda grande ideia <em>tem um começo.</em></h1>
-          <p className="lede mt-7 max-w-[34rem] text-[#e0dacc]">A OKA nasce do encontro entre engenharia, tecnologia e vontade de construir. Estamos desenvolvendo nossa base técnica, projeto por projeto.</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link className="button button-sand" href="/quem-somos">Conheça a OKA <ArrowUpRight size={16} aria-hidden="true"/></Link>
-            <Link className="text-link text-[#f2ede4]" href="/escola">Projeto Escola #001 <ArrowUpRight size={15} aria-hidden="true"/></Link>
+          <p className="eyebrow hero-kicker">Engenharia <span aria-hidden="true">/</span> BIM <span aria-hidden="true">/</span> Desenvolvimento</p>
+          <h1 id="home-title" className="hero-title">
+            Toda grande <span>ideia tem um</span> <em>começo.</em>
+          </h1>
+          <p className="hero-description">Engenharia, tecnologia e construção. Uma empresa familiar em formação, desenvolvendo seu caminho do primeiro estudo ao futuro empreendimento.</p>
+          <div className="hero-actions">
+            <Link className="button button-dark" href="/quem-somos">Conheça a OKA <ArrowUpRight size={18} aria-hidden="true"/></Link>
+            <Link className="text-link" href="/escola">Projeto Escola #001 <ArrowUpRight size={16} aria-hidden="true"/></Link>
           </div>
         </div>
-        <figure className="hero-figure">
-          <div className="hero-image">
-            <Image src="/oka-estudo-material.webp" alt="Composição conceitual de amostras de materiais e instrumentos de desenho técnico" fill sizes="(max-width: 767px) 90vw, 45vw" priority/>
-          </div>
-          <figcaption className="figure-caption"><span>Material, desenho e precisão.</span><span>Imagem conceitual, gerada digitalmente</span></figcaption>
-        </figure>
+        <div className="hero-art" aria-hidden="true">
+          <div className="hero-art-grid"/>
+          <div className="hero-art-circle"/>
+          <div className="hero-art-plane"/>
+          <div className="hero-art-frame"/>
+          <div className="hero-art-axis hero-art-axis-x"/>
+          <div className="hero-art-axis hero-art-axis-y"/>
+          <div className="hero-art-diagonal"/>
+          <div className="hero-art-corner"/>
+        </div>
       </div>
     </section>
     <section className="section-space" id="atuacao">
